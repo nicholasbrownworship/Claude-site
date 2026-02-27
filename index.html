@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My World — Harrison, AR</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Noise overlay -->
+  <div class="noise"></div>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <canvas id="mountainCanvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <span class="label" data-reveal>36.2298° N, 93.1063° W</span>
+      <h1 data-reveal>
+        <em>Deep</em> in the<br>
+        Ozarks
+      </h1>
+      <p class="tagline" data-reveal>A corner of the internet from the hills of Harrison, Arkansas.</p>
+      <nav class="hero-nav" data-reveal>
+        <a href="#interests" class="nav-link">Interests</a>
+        <a href="#explorer" class="nav-link">Explorer</a>
+        <a href="#connect" class="nav-link">Connect</a>
+      </nav>
+    </div>
+    <div class="scroll-hint">scroll ↓</div>
+  </section>
+
+  <!-- Interests -->
+  <section class="interests" id="interests">
+    <div class="section-header">
+      <span class="mono">01 —</span>
+      <h2>What I'm Into</h2>
+    </div>
+    <div class="cards-grid">
+      <div class="card" data-card="nature">
+        <div class="card-icon">🌲</div>
+        <h3>The Outdoors</h3>
+        <p>Buffalo National River, hiking the Ozark highlands, and watching sunsets that no filter can touch.</p>
+        <div class="card-tag">LOCAL LEGEND</div>
+      </div>
+      <div class="card" data-card="tech">
+        <div class="card-icon">⚡</div>
+        <h3>Technology</h3>
+        <p>Building things, automating the boring stuff, and staying curious about AI, code, and the future.</p>
+        <div class="card-tag">ALWAYS LEARNING</div>
+      </div>
+      <div class="card" data-card="music">
+        <div class="card-icon">🎸</div>
+        <h3>Music</h3>
+        <p>From Americana roots to late-night playlists. The kind of music that sounds best on a back porch.</p>
+        <div class="card-tag">ON REPEAT</div>
+      </div>
+      <div class="card" data-card="food">
+        <div class="card-icon">🍖</div>
+        <h3>Good Food</h3>
+        <p>Slow smokes, cast iron skillets, and the kind of cooking that takes all afternoon and is worth every minute.</p>
+        <div class="card-tag">WORTH THE WAIT</div>
+      </div>
+      <div class="card" data-card="travel">
+        <div class="card-icon">🗺️</div>
+        <h3>Exploration</h3>
+        <p>Finding forgotten towns on the Arkansas highway map. The detour is always the destination.</p>
+        <div class="card-tag">OFF THE BEATEN PATH</div>
+      </div>
+      <div class="card" data-card="reading">
+        <div class="card-icon">📖</div>
+        <h3>Reading</h3>
+        <p>History, long-form journalism, and the occasional novel that keeps you up past midnight.</p>
+        <div class="card-tag">DOG-EARED</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explorer / interactive map vibes -->
+  <section class="explorer" id="explorer">
+    <div class="section-header">
+      <span class="mono">02 —</span>
+      <h2>Places That Matter</h2>
+    </div>
+    <div class="places-list">
+      <div class="place" data-place="buffalo">
+        <span class="place-num">01</span>
+        <div class="place-info">
+          <h4>Buffalo National River</h4>
+          <p>America's first national river. Crystal water. Zero cell service. Perfection.</p>
+        </div>
+        <span class="place-dist">~30 min away</span>
+      </div>
+      <div class="place" data-place="ponca">
+        <span class="place-num">02</span>
+        <div class="place-info">
+          <h4>Ponca Wilderness</h4>
+          <p>Elk sightings at dusk. Limestone bluffs. The most dramatic sky you'll ever see in-state.</p>
+        </div>
+        <span class="place-dist">~45 min away</span>
+      </div>
+      <div class="place" data-place="jasper">
+        <span class="place-num">03</span>
+        <div class="place-info">
+          <h4>Jasper, AR</h4>
+          <p>One blinking light, a great café, and views down the valley that'll stop you mid-sentence.</p>
+        </div>
+        <span class="place-dist">~35 min away</span>
+      </div>
+      <div class="place" data-place="harrison">
+        <span class="place-num">04</span>
+        <div class="place-info">
+          <h4>Harrison Itself</h4>
+          <p>Small city with big character. Home base. The place you explain to people who haven't been.</p>
+        </div>
+        <span class="place-dist">Right here</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Currently section -->
+  <section class="currently" id="currently">
+    <div class="section-header">
+      <span class="mono">03 —</span>
+      <h2>Currently</h2>
+    </div>
+    <div class="now-grid">
+      <div class="now-item">
+        <span class="now-label">🎵 Listening</span>
+        <span class="now-value" id="listeningText">Tyler Childers, Sturgill Simpson</span>
+      </div>
+      <div class="now-item">
+        <span class="now-label">📚 Reading</span>
+        <span class="now-value">Something good from the Arkansas shelf</span>
+      </div>
+      <div class="now-item">
+        <span class="now-label">🌡️ Outside</span>
+        <span class="now-value" id="weatherText">Harrison, AR — checking the sky</span>
+      </div>
+      <div class="now-item">
+        <span class="now-label">🛠️ Building</span>
+        <span class="now-value">This site, and whatever's next</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect -->
+  <section class="connect" id="connect">
+    <div class="connect-inner">
+      <h2>Say Hello</h2>
+      <p>From the hills of Harrison. Always up for a good conversation.</p>
+      <div class="connect-links">
+        <a href="#" class="connect-btn">GitHub</a>
+        <a href="#" class="connect-btn">Email</a>
+        <a href="#" class="connect-btn">Twitter / X</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">Built in Harrison, AR · <span id="year"></span></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
